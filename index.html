@@ -2803,7 +2803,9 @@ async function fetchZonaListValues(source) {
     renderTickets(emCurso.length ? emCurso : (primeiro ? [primeiro] : []));
     // Lista: mais recentes primeiro (ID mais alto; sem ID numérico → posição na folha), concluídos no fim
     const idNum = it => { const n = parseInt(String(it.id).replace(/\D/g, ''), 10); return isNaN(n) ? -1 : n; };
+    // Tickets com STATUS "Finalizado" deixam de aparecer na lista
     const list = items.map((it, i) => ({ it, i }))
+      .filter(x => objStatusClass(x.it.status) !== ' st-final')
       .sort((a, b) => Number(a.it.dim) - Number(b.it.dim) || idNum(b.it) - idNum(a.it) || b.i - a.i)
       .map(x => x.it);
     return list.slice(0, Math.max(1, source.limit || 6));
